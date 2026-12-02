@@ -1,0 +1,6 @@
+import { useState } from 'react';
+type Question={question:string;options:string[];correct:number;explanation:string};
+export function LearningQuiz({questions}:{questions:Question[]}){
+ const [answers,setAnswers]=useState<Record<number,number>>({}); const score=questions.reduce((n,q,i)=>n+(answers[i]===q.correct?1:0),0); const complete=Object.keys(answers).length===questions.length;
+ return <div className="learning-quiz">{questions.map((q,i)=>{const chosen=answers[i];return <article className="learning-question" key={q.question}><h3>{i+1}. {q.question}</h3><div className="learning-options">{q.options.map((o,j)=><button key={o} disabled={chosen!==undefined} onClick={()=>setAnswers(a=>({...a,[i]:j}))} className={`learning-option ${chosen!==undefined&&j===q.correct?'good':''} ${chosen===j&&chosen!==q.correct?'bad':''}`}>{o}</button>)}</div>{chosen!==undefined&&<p className="learning-feedback"><strong>{chosen===q.correct?'Correct.':'Not quite.'}</strong> {q.explanation}</p>}</article>})}<div className="learning-result"><span>{complete?'Activity complete':`Answered ${Object.keys(answers).length} of ${questions.length}`}<br/><strong>{score} / {questions.length}</strong></span>{Object.keys(answers).length>0&&<button onClick={()=>setAnswers({})}>Try again</button>}</div></div>
+}
